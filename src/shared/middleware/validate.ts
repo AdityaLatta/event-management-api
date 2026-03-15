@@ -15,10 +15,12 @@ export function validate(schemas: ValidateOptions) {
         req.body = schemas.body.parse(req.body);
       }
       if (schemas.params) {
-        req.params = schemas.params.parse(req.params) as Record<string, string>;
+        // Express v5: req.params is read-only, just validate without reassigning
+        schemas.params.parse(req.params);
       }
       if (schemas.query) {
-        req.query = schemas.query.parse(req.query) as Record<string, string>;
+        // Express v5: req.query is a read-only getter, just validate without reassigning
+        schemas.query.parse(req.query);
       }
       next();
     } catch (error) {

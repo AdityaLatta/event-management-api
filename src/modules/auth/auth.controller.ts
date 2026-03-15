@@ -26,4 +26,9 @@ export class AuthController {
     await this.authService.logout(refreshToken);
     AppResponse.success({ res, message: 'Logged out successfully' });
   };
+
+  me = async (req: Request, res: Response): Promise<void> => {
+    const profile = await this.authService.getProfile(req.user!.id);
+    AppResponse.success({ res, message: 'Profile retrieved', data: profile });
+  };
 }

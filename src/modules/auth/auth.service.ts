@@ -162,4 +162,19 @@ export class AuthService {
       logger.info({ userId: storedToken.user_id }, 'User logged out');
     }
   }
+
+  async getProfile(userId: string) {
+    const user = await this.userRepo.findById(userId);
+    if (!user) {
+      throw AppError.notFound('User not found');
+    }
+
+    return {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      createdAt: user.created_at,
+    };
+  }
 }
